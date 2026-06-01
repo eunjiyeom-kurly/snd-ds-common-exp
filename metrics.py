@@ -25,3 +25,8 @@ def f1(y_true, y_pred):
     p = precision(y_true, y_pred)
     r = recall(y_true, y_pred)
     return 2 * p * r / (p + r) if (p + r) else 0.0
+
+
+def hit_rate(y_true, y_pred):
+    hits = sum(1 for t, p in zip(y_true, y_pred) if t == 1 and p == 1)
+    return 1.0 if hits > 0 else 0.0
